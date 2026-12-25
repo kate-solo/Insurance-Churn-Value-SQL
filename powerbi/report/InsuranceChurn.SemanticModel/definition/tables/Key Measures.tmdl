@@ -1,0 +1,92 @@
+/// Holds the measures only.
+table 'Key Measures'
+	lineageTag: 7609e0c0-178c-4b29-bb85-0aec8be3711c
+
+	/// Policies with at least one day of cover.
+	measure Policies = COUNTROWS ( 'Policy Value' )
+		formatString: #,0
+		lineageTag: fd0778c6-c842-4f0d-92b1-ee8910dd930f
+
+	/// Policies that ended by 31 December 2018.
+	measure Leavers = CALCULATE ( [Policies], 'Policy Value'[has_left] = TRUE () )
+		formatString: #,0
+		lineageTag: 29994d33-7176-4738-be13-e6861eccb95c
+
+	/// Leavers whose claims were above the premium they paid.
+	measure 'Leavers Who Lost Money %' = DIVIDE ( CALCULATE ( [Leavers], 'Policy Value'[lost_money] = TRUE () ), [Leavers] )
+		formatString: 0%
+		lineageTag: 73accb9f-b5c6-4078-be6b-5aec2e27c1ca
+
+	/// The same for policies that stayed.
+	measure 'Stayers Who Lost Money %' =
+			DIVIDE (
+			    CALCULATE ( [Policies], 'Policy Value'[has_left] = FALSE (), 'Policy Value'[lost_money] = TRUE () ),
+			    CALCULATE ( [Policies], 'Policy Value'[has_left] = FALSE () )
+			)
+		formatString: 0%
+		lineageTag: 0e6c3756-f013-4add-8da4-3703c84cbc26
+
+	/// Claims as a share of premium.
+	measure 'Loss Ratio' = DIVIDE ( SUM ( 'Policy Value'[claims_cost] ), SUM ( 'Policy Value'[earned_premium] ) )
+		formatString: 0%
+		lineageTag: ea8f95f4-ae7c-45f0-9060-73d7cc93913f
+
+	/// Premium minus claims of leavers.
+	measure 'Leavers Margin EUR' = CALCULATE ( SUM ( 'Policy Value'[margin] ), 'Policy Value'[has_left] = TRUE () )
+		formatString: €#,0;-€#,0
+		lineageTag: 176abdfc-dd01-48dc-8e1f-b6a9b1768501
+
+	/// Yearly margin with claims capped at 3,000 euros a year.
+	measure 'Margin per Year EUR (capped)' =
+			DIVIDE (
+			    SUM ( 'Policy Value'[earned_premium] ) - SUM ( 'Policy Value'[claims_cost_capped] ),
+			    SUM ( 'Policy Value'[years_covered] )
+			)
+		formatString: €#,0;-€#,0
+		lineageTag: 35fdabc1-1680-4f7a-94d4-8579d386bc88
+
+	/// Finished insurance years that ended with the customer leaving.
+	measure 'Lapse Rate' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( 'Policy Year' ), 'Policy Year'[year_result] = "ended" ),
+			    CALCULATE ( COUNTROWS ( 'Policy Year' ), 'Policy Year'[year_result] IN { "ended", "renewed" } )
+			)
+		formatString: 0%
+		lineageTag: ce789a54-13f0-4a41-b725-5acdc6de6484
+
+	/// Decision table: lapse rate on the half of the policies kept for the test.
+	measure 'Segment Lapse Rate' = CALCULATE ( AVERAGE ( Segment[lapse_rate_test] ), KEEPFILTERS ( TREATAS ( VALUES ( Policy[channel] ), Segment[channel] ) ) )
+		formatString: 0%
+		displayFolder: Display
+		lineageTag: 87fdb7a6-6789-495f-b5c9-06c41f793101
+
+	/// Decision table: yearly margin on the test half.
+	measure 'Segment Margin' = CALCULATE ( AVERAGE ( Segment[margin_test] ), KEEPFILTERS ( TREATAS ( VALUES ( Policy[channel] ), Segment[channel] ) ) )
+		formatString: €#,0;-€#,0
+		displayFolder: Display
+		lineageTag: cba6dabb-0281-4705-9f1d-8be20cc79939
+
+	/// Decision table: number of policies.
+	measure 'Segment Policies' = CALCULATE ( SUM ( Segment[policies] ), KEEPFILTERS ( TREATAS ( VALUES ( Policy[channel] ), Segment[channel] ) ) )
+		formatString: #,0
+		displayFolder: Display
+		lineageTag: 570ca4f2-b079-4d19-90a3-b813def43685
+
+	/// Decision table: lapse rate times yearly margin on the test half, per policy.
+	measure 'Money at Risk' = CALCULATE ( AVERAGE ( Segment[money_at_risk_test] ), KEEPFILTERS ( TREATAS ( VALUES ( Policy[channel] ), Segment[channel] ) ) )
+		formatString: €#,0;-€#,0
+		displayFolder: Display
+		lineageTag: 44d3d65d-908d-4aef-9604-3bbbb1940441
+
+	column Key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c43c7cbc-6a97-4fff-82fc-75c8160b02df
+		summarizeBy: none
+		sourceColumn: Key
+
+	partition 'Key Measures' = m
+		mode: import
+		source = #table(type table [Key = Int64.Type], {})
+

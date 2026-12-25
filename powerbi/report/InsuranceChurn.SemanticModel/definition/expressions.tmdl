@@ -1,0 +1,4 @@
+/// Folder that holds the Parquet files, ending with a backslash. Change it to where you cloned the repository.
+expression DataFolder = "C:\PowerBI\Insurance-Churn-Value-SQL\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 84280e07-ac15-40e2-bab4-5b77169b609a
+

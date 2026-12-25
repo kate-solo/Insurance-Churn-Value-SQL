@@ -1,0 +1,122 @@
+/// The decision table: 12 segments with their box; not related to any table.
+table Segment
+	lineageTag: 2c32b161-3241-4198-b553-1a59687c527e
+
+	column channel
+		dataType: string
+		lineageTag: 494cb631-fbba-4815-a31e-7e2f49f55677
+		summarizeBy: none
+		sourceColumn: channel
+
+	column payment
+		dataType: string
+		lineageTag: 8eb621e5-28d7-45ff-a176-54147fa7e2b3
+		summarizeBy: none
+		sourceColumn: payment
+
+	column tenure_group
+		dataType: string
+		lineageTag: 38b9bc70-bc12-4084-82e7-0658c9e6da1f
+		summarizeBy: none
+		sourceColumn: tenure_group
+
+	column box
+		dataType: string
+		lineageTag: 86a6d673-ef97-4fa9-a03c-9e66540089e1
+		summarizeBy: none
+		sourceColumn: box
+
+	column policies
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bfac5901-fa7f-49ad-b18b-452227c69212
+		summarizeBy: none
+		sourceColumn: policies
+
+	column lapse_rate_choose
+		dataType: double
+		isHidden
+		lineageTag: 98e70c7e-f4b7-457c-9978-cbd766560ad7
+		summarizeBy: none
+		sourceColumn: lapse_rate_choose
+
+	column lapse_rate_test
+		dataType: double
+		isHidden
+		lineageTag: a3202731-7510-452c-9fed-9565511404f3
+		summarizeBy: none
+		sourceColumn: lapse_rate_test
+
+	column margin_choose
+		dataType: double
+		isHidden
+		lineageTag: 880aee0c-c650-4764-8dd6-eff82a9f6d9a
+		summarizeBy: none
+		sourceColumn: margin_choose
+
+	column margin_test
+		dataType: double
+		isHidden
+		lineageTag: 856d0af7-3343-4cf7-88c9-b2b129a13e91
+		summarizeBy: none
+		sourceColumn: margin_test
+
+	column renewals_test
+		dataType: double
+		isHidden
+		lineageTag: aba32fae-9039-4ef9-96b1-d931b560b9ae
+		summarizeBy: none
+		sourceColumn: renewals_test
+
+	column box_test
+		dataType: string
+		lineageTag: 4f3cb6da-c289-413f-b136-a60be5c48456
+		summarizeBy: none
+		sourceColumn: box_test
+
+	column money_at_risk_choose
+		dataType: double
+		isHidden
+		lineageTag: 7e7612d6-5e72-4aac-821f-51a833036a5f
+		summarizeBy: none
+		sourceColumn: money_at_risk_choose
+
+	column money_at_risk_test
+		dataType: double
+		isHidden
+		lineageTag: 594766e7-247b-4767-ae6d-705a466f4144
+		summarizeBy: none
+		sourceColumn: money_at_risk_test
+
+	column Tenure
+		dataType: string
+		lineageTag: f745fb26-478e-4a33-88e0-5e9df6f8bb03
+		summarizeBy: none
+		sourceColumn: Tenure
+		sortByColumn: tenure_group
+
+	column Label
+		dataType: string
+		lineageTag: 3b28f6f0-5ab9-4262-956a-9f005737d381
+		summarizeBy: none
+		sourceColumn: Label
+
+	column Segment
+		dataType: string
+		lineageTag: d336eff6-f94c-4ef8-903f-9fe43bcede5d
+		summarizeBy: none
+		sourceColumn: Segment
+
+	partition Segment = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Segment.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"channel", type text}, {"payment", type text}, {"tenure_group", type text}, {"box", type text}, {"policies", Int64.Type}, {"lapse_rate_choose", type number}, {"lapse_rate_test", type number}, {"margin_choose", type number}, {"margin_test", type number}, {"renewals_test", type number}, {"box_test", type text}, {"money_at_risk_choose", type number}, {"money_at_risk_test", type number}}),
+				    Added1 = Table.AddColumn(Typed, "Tenure", each Record.FieldOrDefault([#"1 First year" = "First year", #"2 Years 2 to 4" = "Years 2-4", #"3 Year 5 or later" = "Year 5+"], [tenure_group], [tenure_group]), type text),
+				    Added2 = Table.AddColumn(Added1, "Label", each Record.FieldOrDefault([#"1 First year" = "Year 1", #"2 Years 2 to 4" = "Years 2-4", #"3 Year 5 or later" = "Year 5+"], [tenure_group], [tenure_group]) & (if [payment] = "Half-yearly" then " H" else ""), type text),
+				    Added3 = Table.AddColumn(Added2, "Segment", each [channel] & ", " & Text.Lower([payment]) & ", " & Text.Lower(Record.FieldOrDefault([#"1 First year" = "First year", #"2 Years 2 to 4" = "Years 2-4", #"3 Year 5 or later" = "Year 5+"], [tenure_group], [tenure_group])), type text)
+				in
+				    Added3
+

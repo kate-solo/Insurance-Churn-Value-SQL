@@ -1,0 +1,12 @@
+relationship 'Policy Value to Policy'
+	fromColumn: 'Policy Value'.policy_id
+	toColumn: Policy.policy_id
+
+relationship 'Policy Year to Policy'
+	fromColumn: 'Policy Year'.policy_id
+	toColumn: Policy.policy_id
+
+relationship 'Policy Year to Date'
+	fromColumn: 'Policy Year'.renewal_date
+	toColumn: Date.date
+

@@ -1,0 +1,73 @@
+/// One row per policy: channel, payment, vehicle, area, age group and tenure group.
+table Policy
+	lineageTag: e2ece297-7c45-4647-b10c-2281bb7c1fdc
+
+	column policy_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 140b10bf-6ac4-46eb-a720-1f12db3fff12
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column channel
+		dataType: string
+		lineageTag: f808c179-7030-4958-a962-9dc079e51a76
+		summarizeBy: none
+		sourceColumn: channel
+
+	column payment
+		dataType: string
+		lineageTag: f9e024bd-0fb6-4324-ab73-af4a499b180f
+		summarizeBy: none
+		sourceColumn: payment
+
+	column vehicle
+		dataType: string
+		lineageTag: 4efc68ea-97d2-4611-97e8-246c01602d34
+		summarizeBy: none
+		sourceColumn: vehicle
+
+	column area
+		dataType: string
+		lineageTag: d1158ba8-5b8e-44a2-9601-2e10a34864c0
+		summarizeBy: none
+		sourceColumn: area
+
+	column age_group
+		dataType: string
+		lineageTag: a85e0b10-5e34-4914-a846-49fba5613561
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column tenure_group
+		dataType: string
+		lineageTag: c1ac3c65-43fd-4131-b91d-d49499016854
+		summarizeBy: none
+		sourceColumn: tenure_group
+
+	column first_premium
+		dataType: double
+		isHidden
+		lineageTag: 4ef811fc-cb94-4aad-bf26-d368efeda1e2
+		summarizeBy: none
+		sourceColumn: first_premium
+
+	column Tenure
+		dataType: string
+		lineageTag: bd5a2130-9981-4e7e-ad34-c4e08120023b
+		summarizeBy: none
+		sourceColumn: Tenure
+		sortByColumn: tenure_group
+
+	partition Policy = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Policy.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"policy_id", Int64.Type}, {"channel", type text}, {"payment", type text}, {"vehicle", type text}, {"area", type text}, {"age_group", type text}, {"tenure_group", type text}, {"first_premium", type number}}),
+				    Added1 = Table.AddColumn(Typed, "Tenure", each Record.FieldOrDefault([#"1 First year" = "First year", #"2 Years 2 to 4" = "Years 2-4", #"3 Year 5 or later" = "Year 5+"], [tenure_group], [tenure_group]), type text)
+				in
+				    Added1
+

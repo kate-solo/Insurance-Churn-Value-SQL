@@ -1,0 +1,88 @@
+/// A policy's total result while covered.
+table 'Policy Value'
+	lineageTag: fd441fd4-f7d4-4b2c-9455-4a20450b0ad0
+
+	column policy_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5cb9c050-f598-4906-9210-a524c3ace656
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column has_left
+		dataType: boolean
+		lineageTag: 633a45c3-751f-490d-a495-e3b7288c34f1
+		summarizeBy: none
+		sourceColumn: has_left
+
+	column customer_cancelled_any
+		dataType: boolean
+		lineageTag: 1a31b495-af6f-4d42-a6ae-1d3be59a9a2d
+		summarizeBy: none
+		sourceColumn: customer_cancelled_any
+
+	column years_covered
+		dataType: double
+		isHidden
+		lineageTag: 7f97973a-f80b-4c60-bf88-18c9fc96af92
+		summarizeBy: none
+		sourceColumn: years_covered
+
+	column earned_premium
+		dataType: double
+		isHidden
+		lineageTag: 29da2692-74aa-4bf2-a80e-4c96c042835b
+		summarizeBy: none
+		sourceColumn: earned_premium
+
+	column claims
+		dataType: double
+		isHidden
+		lineageTag: ee4f3ade-5f56-4ece-913c-2c608c6c5992
+		summarizeBy: none
+		sourceColumn: claims
+
+	column claims_cost
+		dataType: double
+		isHidden
+		lineageTag: e880a3ce-1694-4467-a00b-48dfd005a7fc
+		summarizeBy: none
+		sourceColumn: claims_cost
+
+	column claims_cost_capped
+		dataType: double
+		isHidden
+		lineageTag: 444170d9-bb64-4d18-a4ec-4788f0907c63
+		summarizeBy: none
+		sourceColumn: claims_cost_capped
+
+	column margin
+		dataType: double
+		isHidden
+		lineageTag: c20cfe31-b0b8-4fb4-bc37-6989c4067ad5
+		summarizeBy: none
+		sourceColumn: margin
+
+	column lost_money
+		dataType: boolean
+		lineageTag: 02dfd858-ed4e-48e9-901b-6c35fa1dcf85
+		summarizeBy: none
+		sourceColumn: lost_money
+
+	column Result
+		dataType: string
+		lineageTag: c5349606-7452-4a7b-aa0a-c61967629d7c
+		summarizeBy: none
+		sourceColumn: Result
+
+	partition 'Policy Value' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Policy Value.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"policy_id", Int64.Type}, {"has_left", type logical}, {"customer_cancelled_any", type logical}, {"years_covered", type number}, {"earned_premium", type number}, {"claims", type number}, {"claims_cost", type number}, {"claims_cost_capped", type number}, {"margin", type number}, {"lost_money", type logical}}),
+				    Added1 = Table.AddColumn(Typed, "Result", each if [lost_money] then "Cost more" else "Brought money", type text)
+				in
+				    Added1
+

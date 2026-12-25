@@ -1,0 +1,49 @@
+/// One row per insurance year that really started, and how it ended.
+table 'Policy Year'
+	lineageTag: d70de156-1f01-4355-8e2c-585e44af03b4
+
+	column policy_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6a3bddb-c08b-4077-94ea-54e81ab07b71
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column year_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fef63d9-8a22-49eb-8d1b-4e6692752a93
+		summarizeBy: none
+		sourceColumn: year_no
+
+	column renewal_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 58d9399e-2350-4eba-bbb6-2430ee08ff1b
+		summarizeBy: none
+		sourceColumn: renewal_date
+
+	column year_result
+		dataType: string
+		lineageTag: c0d74e8b-72be-4a55-b16e-29c10c627f40
+		summarizeBy: none
+		sourceColumn: year_result
+
+	column earned_premium
+		dataType: double
+		isHidden
+		lineageTag: 24f7fa22-9e76-4f9a-81d3-221a367fd9ef
+		summarizeBy: none
+		sourceColumn: earned_premium
+
+	partition 'Policy Year' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Policy Year.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"policy_id", Int64.Type}, {"year_no", Int64.Type}, {"renewal_date", type date}, {"year_result", type text}, {"earned_premium", type number}})
+				in
+				    Typed
+

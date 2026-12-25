@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "InsuranceChurn"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a62fe823-6802-4213-a106-91bb87607cfe"
+  }
+}

@@ -1,0 +1,51 @@
+/// One row per day, 2015 to 2019. Marked as the date table.
+table Date
+	lineageTag: dc8ca5be-d59f-4ac8-bc88-d89032a7a74b
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 1f34e722-c053-4206-840d-fdb0a887b730
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: bcaca8ad-3696-44dd-8c29-72731242e465
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 8830cbfb-3313-4241-a969-af62957f71fd
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 87b2bd64-95f5-4fb2-8ab4-50d694424d80
+		summarizeBy: none
+		sourceColumn: month_no
+
+	column month_name
+		dataType: string
+		lineageTag: acd1ab33-b50b-4b20-8eeb-7becaa1986ca
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_no
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month_no", Int64.Type}, {"month_name", type text}})
+				in
+				    Typed
+

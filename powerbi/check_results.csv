@@ -1,0 +1,49 @@
+context,measure,expected_sql,actual_dax,abs_difference,tolerance,result
+Total,Policies,48427,48427,0,0,match
+Total,Leavers,14968,14968,0,0,match
+Total,Leavers Who Lost Money %,0.23309727418492784,0.23309727418492784,0.0,4sig,match
+Total,Stayers Who Lost Money %,0.11213724259541528,0.11213724259541528,0.0,4sig,match
+Total,Loss Ratio,0.6996321854552365,0.6996321854552544,1.787459069646502e-14,4sig,match
+Total,Leavers Margin EUR,-2528970.2975342544,-2528970.297534254,4.656612873077393e-10,4sig,match
+Total,Margin per Year EUR (capped),152.35111275627918,152.35111275627708,2.1032064978498966e-12,4sig,match
+Total,Lapse Rate,0.24409221902017292,0.24409221902017292,0.0,4sig,match
+Channel = Broker,Policies,22632,22632,0,0,match
+Channel = Broker,Leavers,8097,8097,0,0,match
+Channel = Broker,Leavers Who Lost Money %,0.2424354699271335,0.2424354699271335,0.0,4sig,match
+Channel = Broker,Stayers Who Lost Money %,0.11840385276917785,0.11840385276917785,0.0,4sig,match
+Channel = Broker,Loss Ratio,0.7961590280867595,0.7961590280867525,6.994405055138486e-15,4sig,match
+Channel = Broker,Leavers Margin EUR,-1526457.966597352,-1526457.9665973492,2.7939677238464355e-09,4sig,match
+Channel = Broker,Margin per Year EUR (capped),138.6342508460249,138.63425084603097,6.0538241086760536e-12,4sig,match
+Channel = Broker,Lapse Rate,0.3025343393306249,0.3025343393306249,0.0,4sig,match
+Payment = Half-yearly,Policies,16650,16650,0,0,match
+Payment = Half-yearly,Leavers,6186,6186,0,0,match
+Payment = Half-yearly,Leavers Who Lost Money %,0.2665696734561914,0.2665696734561914,0.0,4sig,match
+Payment = Half-yearly,Stayers Who Lost Money %,0.13809250764525993,0.13809250764525993,0.0,4sig,match
+Payment = Half-yearly,Loss Ratio,0.8953932600141489,0.8953932600141441,4.773959005888173e-15,4sig,match
+Payment = Half-yearly,Leavers Margin EUR,-1804851.3532162618,-1804851.3532162597,2.0954757928848267e-09,4sig,match
+Payment = Half-yearly,Margin per Year EUR (capped),133.78632534920544,133.78632534920598,5.400124791776761e-13,4sig,match
+Payment = Half-yearly,Lapse Rate,0.3027230439554696,0.3027230439554696,0.0,4sig,match
+Tenure = Year 5 or later,Policies,8120,8120,0,0,match
+Tenure = Year 5 or later,Leavers,2759,2759,0,0,match
+Tenure = Year 5 or later,Leavers Who Lost Money %,0.14751721638274737,0.14751721638274737,0.0,4sig,match
+Tenure = Year 5 or later,Stayers Who Lost Money %,0.07517254243611267,0.07517254243611267,0.0,4sig,match
+Tenure = Year 5 or later,Loss Ratio,0.3843183511354777,0.38431835113547824,5.551115123125783e-16,4sig,match
+Tenure = Year 5 or later,Leavers Margin EUR,212878.03485665098,212878.03485665095,2.9103830456733704e-11,4sig,match
+Tenure = Year 5 or later,Margin per Year EUR (capped),211.67975257299713,211.6797525729962,9.379164112033322e-13,4sig,match
+Tenure = Year 5 or later,Lapse Rate,0.17627516122728162,0.17627516122728162,0.0,4sig,match
+Vehicle = Motorbike,Policies,3875,3875,0,0,match
+Vehicle = Motorbike,Leavers,1104,1104,0,0,match
+Vehicle = Motorbike,Leavers Who Lost Money %,0.10416666666666667,0.10416666666666667,0.0,4sig,match
+Vehicle = Motorbike,Stayers Who Lost Money %,0.06315409599422592,0.06315409599422592,0.0,4sig,match
+Vehicle = Motorbike,Loss Ratio,0.3744094037452107,0.37440940374521087,1.6653345369377348e-16,4sig,match
+Vehicle = Motorbike,Leavers Margin EUR,80511.93289550116,80511.93289550123,7.275957614183426e-11,4sig,match
+Vehicle = Motorbike,Margin per Year EUR (capped),96.31784732951974,96.3178473295187,1.0373923942097463e-12,4sig,match
+Vehicle = Motorbike,Lapse Rate,0.23669032830523515,0.23669032830523515,0.0,4sig,match
+Channel = Agent and Area = Urban,Policies,5518,5518,0,0,match
+Channel = Agent and Area = Urban,Leavers,1683,1683,0,0,match
+Channel = Agent and Area = Urban,Leavers Who Lost Money %,0.2251931075460487,0.2251931075460487,0.0,4sig,match
+Channel = Agent and Area = Urban,Stayers Who Lost Money %,0.11238591916558019,0.11238591916558019,0.0,4sig,match
+Channel = Agent and Area = Urban,Loss Ratio,0.6545467823874341,0.6545467823874362,2.1094237467877974e-15,4sig,match
+Channel = Agent and Area = Urban,Leavers Margin EUR,-153152.54723257717,-153152.54723257732,1.4551915228366852e-10,4sig,match
+Channel = Agent and Area = Urban,Margin per Year EUR (capped),157.91786576730428,157.91786576730343,8.526512829121202e-13,4sig,match
+Channel = Agent and Area = Urban,Lapse Rate,0.22162608336772596,0.22162608336772596,0.0,4sig,match

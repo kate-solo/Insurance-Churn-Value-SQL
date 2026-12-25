@@ -11,3 +11,5 @@ INTERVIEW.md
 dbt_internal_packages/
 data/broken/
 logs/
+# Power BI local state
+**/.pbi/

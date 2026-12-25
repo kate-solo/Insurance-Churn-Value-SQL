@@ -59,7 +59,13 @@ erDiagram
                        bool lost_money }
 ```
 
-Power BI report: in progress. Its tables, measures and expected results are in [`powerbi/`](powerbi/MODEL.md).
+## Power BI report
+
+[![First page of the Power BI report with different filters; over all policies 23% of leavers had cost more than they paid](docs/powerbi-demo.gif)](docs/powerbi-1.png)
+
+Open `powerbi/report/InsuranceChurn.pbix` in Power BI Desktop: the data is inside. To use the project version, open `powerbi/report/InsuranceChurn.pbip`, set the `DataFolder` parameter to your local `powerbi/data/` folder and refresh.
+
+More pages: [who leaves](docs/powerbi-2.png), [decision](docs/powerbi-3.png). Model, measures and checks: [`powerbi/`](powerbi/MODEL.md), [notes](powerbi/REPORT_NOTES.md).
 
 ## Queries worth reading
 
