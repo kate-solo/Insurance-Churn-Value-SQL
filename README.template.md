@@ -81,6 +81,7 @@ Counting every customer who cancelled any policy gives {{customer_share}} of {{c
 
 - **Against the publishers:** {{rows}} rows, as stated in the paper; {{policies}} policies.
 - **Same length of cover:** among policies covered for two years, {{two_left}} of leavers and {{two_stay}} of stayers lost money, so the gap is not only a matter of time.
+  The second figure is rough: only {{two_stay_n}} stayers have exactly two years of cover.
 - **With running costs:** if a quarter of the premium goes to costs, {{costs_share}} of leavers lose money.
 - **Broken on purpose:** `scripts/negative_control.sh` doubles rows, moves end dates and drops policies. A different test catches each.
 

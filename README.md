@@ -81,6 +81,7 @@ Counting every customer who cancelled any policy gives 20% of 15,571 instead of 
 
 - **Against the publishers:** 105,555 rows, as stated in the paper; 53,502 policies.
 - **Same length of cover:** among policies covered for two years, 24% of leavers and 14% of stayers lost money, so the gap is not only a matter of time.
+  The second figure is rough: only 453 stayers have exactly two years of cover.
 - **With running costs:** if a quarter of the premium goes to costs, 26% of leavers lose money.
 - **Broken on purpose:** `scripts/negative_control.sh` doubles rows, moves end dates and drops policies. A different test catches each.
 

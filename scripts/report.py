@@ -93,7 +93,7 @@ values = {
     "lost_money": m(r["leavers"]["lost_money"]["total_margin"]), "net": m(r["leavers"]["made_money"]["total_margin"] + r["leavers"]["lost_money"]["total_margin"]),
     "net_capped": m(r["leavers"]["made_money"]["total_margin_capped"] + r["leavers"]["lost_money"]["total_margin_capped"]),
     "top50": m(r["largest_claims"]["cost"]), "costs_share": p(cell["All", True]["share_lost_money_after_25pct_costs"]),
-    "two_left": p(cell["4 two years", True]["share_lost_money"]), "two_stay": p(cell["4 two years", False]["share_lost_money"]),
+    "two_left": p(cell["4 two years", True]["share_lost_money"]), "two_stay_n": cell["4 two years", False]["policies"], "two_stay": p(cell["4 two years", False]["share_lost_money"]),
     "lift": p(r["budget"]["Targeted"]["money_at_risk_per_customer"] / r["budget"]["Everyone"]["money_at_risk_per_customer"] - 1),
     "reach": p(r["budget"]["Targeted"]["share_of_customers"]), "even": f"€{r['budget']['Everyone']['money_at_risk_per_customer']:.0f}",
     "targeted": f"€{r['budget']['Targeted']['money_at_risk_per_customer']:.0f}", "offer_max": f"€{0.2 * r['budget']['Everyone']['money_at_risk_per_customer']:.0f}",
