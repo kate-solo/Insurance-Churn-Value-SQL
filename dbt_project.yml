@@ -1,0 +1,9 @@
+name: insurance_churn_value
+version: "1.0.0"
+profile: insurance_churn_value
+vars:
+  data_dir: data/raw      # CI overrides this with data/sample
+  observed_until: "2018-12-31"   # claims are recorded up to this day
+models:
+  insurance_churn_value:
+    +materialized: table

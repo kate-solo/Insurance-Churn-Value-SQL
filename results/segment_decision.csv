@@ -1,0 +1,13 @@
+channel,payment,tenure_group,box,policies,lapse_rate_choose,lapse_rate_test,margin_choose,margin_test,renewals_test,box_test,money_at_risk_choose,money_at_risk_test
+Agent,Half-yearly,1 First year,"leaves often, brings less",5030,0.2682,0.263,116.9636,108.84,2118,"leaves often, brings less",31.372,28.6232
+Agent,Half-yearly,2 Years 2 to 4,"leaves often, brings more",1841,0.2956,0.291,156.066,123.2297,1598,"leaves often, brings less",46.126,35.8585
+Agent,Half-yearly,3 Year 5 or later,"stays, brings more",1106,0.161,0.1884,228.5079,208.8868,1035,"stays, brings more",36.8009,39.3555
+Agent,Yearly,1 First year,"stays, brings less",9650,0.2018,0.1954,123.2398,142.2445,4053,"stays, brings less",24.8677,27.7961
+Agent,Yearly,2 Years 2 to 4,"stays, brings more",3548,0.1952,0.1936,169.8763,186.3047,3383,"stays, brings more",33.1631,36.0714
+Agent,Yearly,3 Year 5 or later,"stays, brings more",4620,0.1395,0.1455,207.8963,208.122,4515,"stays, brings more",29.0001,30.2849
+Broker,Half-yearly,1 First year,"leaves often, brings less",5770,0.3385,0.3341,114.5733,93.9635,2484,"leaves often, brings less",38.7859,31.3968
+Broker,Half-yearly,2 Years 2 to 4,"leaves often, brings less",2265,0.4032,0.3813,131.571,110.5134,1857,"leaves often, brings less",53.0517,42.1344
+Broker,Half-yearly,3 Year 5 or later,"leaves often, brings more",638,0.2611,0.2743,237.3037,253.3302,576,"leaves often, brings more",61.9626,69.4899
+Broker,Yearly,1 First year,"leaves often, brings less",9173,0.2561,0.2508,126.267,139.4813,3887,"leaves often, brings less",32.3328,34.987
+Broker,Yearly,2 Years 2 to 4,"leaves often, brings less",3030,0.3247,0.3285,136.6623,133.9674,2551,"leaves often, brings less",44.377,44.0081
+Broker,Yearly,3 Year 5 or later,"stays, brings more",1756,0.2366,0.2457,206.8466,205.1224,1522,"leaves often, brings more",48.9301,50.4046

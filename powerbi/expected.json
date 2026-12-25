@@ -1,0 +1,62 @@
+{
+  "Total": {
+    "Policies": 48427,
+    "Leavers": 14968,
+    "Leavers Who Lost Money %": 0.23309727418492784,
+    "Stayers Who Lost Money %": 0.11213724259541528,
+    "Loss Ratio": 0.6996321854552365,
+    "Leavers Margin EUR": -2528970.2975342544,
+    "Margin per Year EUR (capped)": 152.35111275627918,
+    "Lapse Rate": 0.24409221902017292
+  },
+  "Channel = Broker": {
+    "Policies": 22632,
+    "Leavers": 8097,
+    "Leavers Who Lost Money %": 0.2424354699271335,
+    "Stayers Who Lost Money %": 0.11840385276917785,
+    "Loss Ratio": 0.7961590280867595,
+    "Leavers Margin EUR": -1526457.966597352,
+    "Margin per Year EUR (capped)": 138.6342508460249,
+    "Lapse Rate": 0.3025343393306249
+  },
+  "Payment = Half-yearly": {
+    "Policies": 16650,
+    "Leavers": 6186,
+    "Leavers Who Lost Money %": 0.2665696734561914,
+    "Stayers Who Lost Money %": 0.13809250764525993,
+    "Loss Ratio": 0.8953932600141489,
+    "Leavers Margin EUR": -1804851.3532162618,
+    "Margin per Year EUR (capped)": 133.78632534920544,
+    "Lapse Rate": 0.3027230439554696
+  },
+  "Tenure = Year 5 or later": {
+    "Policies": 8120,
+    "Leavers": 2759,
+    "Leavers Who Lost Money %": 0.14751721638274737,
+    "Stayers Who Lost Money %": 0.07517254243611267,
+    "Loss Ratio": 0.3843183511354777,
+    "Leavers Margin EUR": 212878.03485665098,
+    "Margin per Year EUR (capped)": 211.67975257299713,
+    "Lapse Rate": 0.17627516122728162
+  },
+  "Vehicle = Motorbike": {
+    "Policies": 3875,
+    "Leavers": 1104,
+    "Leavers Who Lost Money %": 0.10416666666666667,
+    "Stayers Who Lost Money %": 0.06315409599422592,
+    "Loss Ratio": 0.3744094037452107,
+    "Leavers Margin EUR": 80511.93289550116,
+    "Margin per Year EUR (capped)": 96.31784732951974,
+    "Lapse Rate": 0.23669032830523515
+  },
+  "Channel = Agent and Area = Urban": {
+    "Policies": 5518,
+    "Leavers": 1683,
+    "Leavers Who Lost Money %": 0.2251931075460487,
+    "Stayers Who Lost Money %": 0.11238591916558019,
+    "Loss Ratio": 0.6545467823874341,
+    "Leavers Margin EUR": -153152.54723257717,
+    "Margin per Year EUR (capped)": 157.91786576730428,
+    "Lapse Rate": 0.22162608336772596
+  }
+}

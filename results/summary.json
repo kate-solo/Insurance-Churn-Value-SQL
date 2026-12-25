@@ -1,0 +1,547 @@
+{
+  "check": {
+    "rows_here": 105555,
+    "rows_published": 105555,
+    "policies": 53502
+  },
+  "definitions": {
+    "1 Row marked Lapse, as it stands": {
+      "leavers": 21548,
+      "share_lost_money": 0.0526731019120104,
+      "share_never_started": 0.6704102468906628
+    },
+    "2 This policy ended (used here)": {
+      "leavers": 14968,
+      "share_lost_money": 0.23309727418492784,
+      "share_never_started": null
+    },
+    "3 Customer cancelled any policy": {
+      "leavers": 15571,
+      "share_lost_money": 0.2015284824352964,
+      "share_never_started": null
+    },
+    "4 This policy stayed": {
+      "leavers": 33459,
+      "share_lost_money": 0.11213724259541528,
+      "share_never_started": null
+    }
+  },
+  "year_results": {
+    "ended": 14399,
+    "never started": 14836,
+    "renewed": 44591,
+    "still running": 31729
+  },
+  "leavers": {
+    "made_money": {
+      "leavers": 11479,
+      "share": 0.7669027258150721,
+      "total_margin": 3929143.8201436307,
+      "total_margin_capped": 3929143.8201436307,
+      "median_margin_per_year": 274.74805479452056
+    },
+    "lost_money": {
+      "leavers": 3489,
+      "share": 0.23309727418492784,
+      "total_margin": -6458114.117677892,
+      "total_margin_capped": -3481134.1176778916,
+      "median_margin_per_year": -590.8844383561644
+    }
+  },
+  "by_length": [
+    {
+      "length_of_cover": "1 under a year",
+      "has_left": false,
+      "policies": 10974,
+      "share_lost_money": 0.0982321851649353,
+      "share_lost_money_after_25pct_costs": 0.11089848733369784,
+      "loss_ratio": 0.6931833354473338,
+      "loss_ratio_capped": 0.5734574662296505,
+      "median_margin_per_year": 253.42846232876713,
+      "total_margin": 532950.9639726011
+    },
+    {
+      "length_of_cover": "1 under a year",
+      "has_left": true,
+      "policies": 2314,
+      "share_lost_money": 0.19317199654278305,
+      "share_lost_money_after_25pct_costs": 0.22082973206568712,
+      "loss_ratio": 2.0344247462202203,
+      "loss_ratio_capped": 1.0852820129317018,
+      "median_margin_per_year": 265.4499282786885,
+      "total_margin": -407442.87027554365
+    },
+    {
+      "length_of_cover": "2 one year",
+      "has_left": false,
+      "policies": 953,
+      "share_lost_money": 0.18363064008394545,
+      "share_lost_money_after_25pct_costs": 0.19832109129066108,
+      "loss_ratio": 0.9335864810827312,
+      "loss_ratio_capped": 0.7017939397547563,
+      "median_margin_per_year": 236.2717191780822,
+      "total_margin": 19627.76895890416
+    },
+    {
+      "length_of_cover": "2 one year",
+      "has_left": true,
+      "policies": 7984,
+      "share_lost_money": 0.2439879759519038,
+      "share_lost_money_after_25pct_costs": 0.2695390781563126,
+      "loss_ratio": 1.7744434140267982,
+      "loss_ratio_capped": 1.084417910734933,
+      "median_margin_per_year": 230.08248287671233,
+      "total_margin": -2007978.8199984264
+    },
+    {
+      "length_of_cover": "3 one to two years",
+      "has_left": false,
+      "policies": 6192,
+      "share_lost_money": 0.14987080103359174,
+      "share_lost_money_after_25pct_costs": 0.17667958656330748,
+      "loss_ratio": 0.6507587178440425,
+      "loss_ratio_capped": 0.5000318461504598,
+      "median_margin_per_year": 237.53141111255104,
+      "total_margin": 990447.0988493186
+    },
+    {
+      "length_of_cover": "3 one to two years",
+      "has_left": true,
+      "policies": 938,
+      "share_lost_money": 0.23134328358208955,
+      "share_lost_money_after_25pct_costs": 0.26652452025586354,
+      "loss_ratio": 1.1245001490730484,
+      "loss_ratio_capped": 0.8026506459297176,
+      "median_margin_per_year": 245.27817052158622,
+      "total_margin": -58661.60931506847
+    },
+    {
+      "length_of_cover": "4 two years",
+      "has_left": false,
+      "policies": 453,
+      "share_lost_money": 0.1368653421633554,
+      "share_lost_money_after_25pct_costs": 0.16777041942604856,
+      "loss_ratio": 0.5196319894943254,
+      "loss_ratio_capped": 0.38720529295452083,
+      "median_margin_per_year": 247.58946575342466,
+      "total_margin": 144816.59416438345
+    },
+    {
+      "length_of_cover": "4 two years",
+      "has_left": true,
+      "policies": 3342,
+      "share_lost_money": 0.24266906044284858,
+      "share_lost_money_after_25pct_costs": 0.27348892878515857,
+      "loss_ratio": 1.0818096572333809,
+      "loss_ratio_capped": 0.7998018725332763,
+      "median_margin_per_year": 234.63755687929842,
+      "total_margin": -181055.6943287672
+    },
+    {
+      "length_of_cover": "5 over two years",
+      "has_left": false,
+      "policies": 14887,
+      "share_lost_money": 0.10136360583059045,
+      "share_lost_money_after_25pct_costs": 0.13078524887485726,
+      "loss_ratio": 0.34888817293408814,
+      "loss_ratio_capped": 0.29876807587553234,
+      "median_margin_per_year": 255.72171955621252,
+      "total_margin": 7798639.7819178095
+    },
+    {
+      "length_of_cover": "5 over two years",
+      "has_left": true,
+      "policies": 390,
+      "share_lost_money": 0.16923076923076924,
+      "share_lost_money_after_25pct_costs": 0.2153846153846154,
+      "loss_ratio": 0.6341357037168408,
+      "loss_ratio_capped": 0.5231907404555234,
+      "median_margin_per_year": 251.12488097442133,
+      "total_margin": 126168.69638356168
+    },
+    {
+      "length_of_cover": "All",
+      "has_left": false,
+      "policies": 33459,
+      "share_lost_money": 0.11213724259541528,
+      "share_lost_money_after_25pct_costs": 0.13518037000508085,
+      "loss_ratio": 0.4467703936025938,
+      "loss_ratio_capped": 0.3683818352980664,
+      "median_margin_per_year": 251.43209589041095,
+      "total_margin": 9486482.207862997
+    },
+    {
+      "length_of_cover": "All",
+      "has_left": true,
+      "policies": 14968,
+      "share_lost_money": 0.23309727418492784,
+      "share_lost_money_after_25pct_costs": 0.26129075360769644,
+      "loss_ratio": 1.4203846985223323,
+      "loss_ratio_capped": 0.9255284160949713,
+      "median_margin_per_year": 239.29421488115298,
+      "total_margin": -2528970.2975342544
+    }
+  ],
+  "claim_order": {
+    "pairs": 21900,
+    "went_up": 137,
+    "went_down": 6911,
+    "same_and_not_zero": 5,
+    "share_up": 0.019438138479001135
+  },
+  "next_year_trap": [
+    {
+      "lost_money_this_year": false,
+      "policies": 15319,
+      "loss_ratio_next_year": 0.13490034932951075
+    },
+    {
+      "lost_money_this_year": true,
+      "policies": 2204,
+      "loss_ratio_next_year": 0.6671709281821682
+    }
+  ],
+  "groups": [
+    {
+      "grouped_by": "Age",
+      "group_name": "30-44",
+      "policies": 17847,
+      "lapse_rate": 0.26381782141704696,
+      "loss_ratio": 0.7256033676984422,
+      "margin_per_year_capped": 144.7272611615605
+    },
+    {
+      "grouped_by": "Age",
+      "group_name": "45-59",
+      "policies": 18044,
+      "lapse_rate": 0.23658269441401972,
+      "loss_ratio": 0.6683645690203492,
+      "margin_per_year_capped": 152.27422916054752
+    },
+    {
+      "grouped_by": "Age",
+      "group_name": "60 and over",
+      "policies": 7845,
+      "lapse_rate": 0.19342246511174002,
+      "loss_ratio": 0.5399698071618654,
+      "margin_per_year_capped": 168.08434014653648
+    },
+    {
+      "grouped_by": "Age",
+      "group_name": "under 30",
+      "policies": 4691,
+      "lapse_rate": 0.29388867263526663,
+      "loss_ratio": 0.9671436803767584,
+      "margin_per_year_capped": 152.9369636527116
+    },
+    {
+      "grouped_by": "All",
+      "group_name": "All",
+      "policies": 48427,
+      "lapse_rate": 0.24409221902017292,
+      "loss_ratio": 0.6996321854552465,
+      "margin_per_year_capped": 152.35111275627781
+    },
+    {
+      "grouped_by": "Area",
+      "group_name": "Rural",
+      "policies": 35517,
+      "lapse_rate": 0.23213488950989833,
+      "loss_ratio": 0.674665953808996,
+      "margin_per_year_capped": 155.75674847964515
+    },
+    {
+      "grouped_by": "Area",
+      "group_name": "Urban",
+      "policies": 12910,
+      "lapse_rate": 0.27512647040897176,
+      "loss_ratio": 0.7630287959976981,
+      "margin_per_year_capped": 143.18721398289676
+    },
+    {
+      "grouped_by": "Channel",
+      "group_name": "Agent",
+      "policies": 25795,
+      "lapse_rate": 0.19852164730728616,
+      "loss_ratio": 0.6188632183493583,
+      "margin_per_year_capped": 162.98180249831046
+    },
+    {
+      "grouped_by": "Channel",
+      "group_name": "Broker",
+      "policies": 22632,
+      "lapse_rate": 0.3025343393306249,
+      "loss_ratio": 0.7961590280867513,
+      "margin_per_year_capped": 138.63425084602497
+    },
+    {
+      "grouped_by": "Payment",
+      "group_name": "Half-yearly",
+      "policies": 16650,
+      "lapse_rate": 0.3027230439554696,
+      "loss_ratio": 0.8953932600141494,
+      "margin_per_year_capped": 133.78632534920533
+    },
+    {
+      "grouped_by": "Payment",
+      "group_name": "Yearly",
+      "policies": 31777,
+      "lapse_rate": 0.2159470105627619,
+      "loss_ratio": 0.5869974445913246,
+      "margin_per_year_capped": 160.82257609728808
+    },
+    {
+      "grouped_by": "Tenure",
+      "group_name": "1 First year",
+      "policies": 29623,
+      "lapse_rate": 0.2540209650316076,
+      "loss_ratio": 0.8374610315812676,
+      "margin_per_year_capped": 124.3241177815739
+    },
+    {
+      "grouped_by": "Tenure",
+      "group_name": "2 Years 2 to 4",
+      "policies": 10684,
+      "lapse_rate": 0.28661839635290964,
+      "loss_ratio": 0.7261458325839119,
+      "margin_per_year_capped": 149.27667418986528
+    },
+    {
+      "grouped_by": "Tenure",
+      "group_name": "3 Year 5 or later",
+      "policies": 8120,
+      "lapse_rate": 0.17627516122728162,
+      "loss_ratio": 0.384318351135478,
+      "margin_per_year_capped": 211.6797525729972
+    },
+    {
+      "grouped_by": "Vehicle",
+      "group_name": "Car",
+      "policies": 38156,
+      "lapse_rate": 0.24639899948249094,
+      "loss_ratio": 0.713190095315018,
+      "margin_per_year_capped": 161.39000513788523
+    },
+    {
+      "grouped_by": "Vehicle",
+      "group_name": "Farm vehicle",
+      "policies": 339,
+      "lapse_rate": 0.14450867052023122,
+      "loss_ratio": 0.0037248766223057102,
+      "margin_per_year_capped": 79.50065777968742
+    },
+    {
+      "grouped_by": "Vehicle",
+      "group_name": "Motorbike",
+      "policies": 3875,
+      "lapse_rate": 0.23669032830523515,
+      "loss_ratio": 0.3744094037452109,
+      "margin_per_year_capped": 96.31784732951954
+    },
+    {
+      "grouped_by": "Vehicle",
+      "group_name": "Van",
+      "policies": 6057,
+      "lapse_rate": 0.24120205614867538,
+      "loss_ratio": 0.7139365456866242,
+      "margin_per_year_capped": 136.48182590752248
+    }
+  ],
+  "segments": [
+    {
+      "channel": "Broker",
+      "payment": "Half-yearly",
+      "tenure_group": "3 Year 5 or later",
+      "box": "leaves often, brings more",
+      "policies": 638,
+      "lapse_rate_choose": 0.2611111111111111,
+      "lapse_rate_test": 0.2743055555555556,
+      "margin_choose": 237.30368377718492,
+      "margin_test": 253.3302010293327,
+      "renewals_test": 576,
+      "box_test": "leaves often, brings more",
+      "money_at_risk_choose": 61.96262854182051,
+      "money_at_risk_test": 69.48988153235169
+    },
+    {
+      "channel": "Broker",
+      "payment": "Half-yearly",
+      "tenure_group": "2 Years 2 to 4",
+      "box": "leaves often, brings less",
+      "policies": 2265,
+      "lapse_rate_choose": 0.40321686078757624,
+      "lapse_rate_test": 0.38126009693053314,
+      "margin_choose": 131.57104324287462,
+      "margin_test": 110.51340775450694,
+      "renewals_test": 1857,
+      "box_test": "leaves often, brings less",
+      "money_at_risk_choose": 53.05166302693835,
+      "money_at_risk_test": 42.13435255260685
+    },
+    {
+      "channel": "Broker",
+      "payment": "Yearly",
+      "tenure_group": "3 Year 5 or later",
+      "box": "stays, brings more",
+      "policies": 1756,
+      "lapse_rate_choose": 0.2365525672371638,
+      "lapse_rate_test": 0.2457293035479632,
+      "margin_choose": 206.8465627257276,
+      "margin_test": 205.12238079754,
+      "renewals_test": 1522,
+      "box_test": "leaves often, brings more",
+      "money_at_risk_choose": 48.9300854369539,
+      "money_at_risk_test": 50.404579775479604
+    },
+    {
+      "channel": "Agent",
+      "payment": "Half-yearly",
+      "tenure_group": "2 Years 2 to 4",
+      "box": "leaves often, brings more",
+      "policies": 1841,
+      "lapse_rate_choose": 0.29555416405760804,
+      "lapse_rate_test": 0.2909887359198999,
+      "margin_choose": 156.06602765026582,
+      "margin_test": 123.22973379863521,
+      "renewals_test": 1598,
+      "box_test": "leaves often, brings less",
+      "money_at_risk_choose": 46.125964339965854,
+      "money_at_risk_test": 35.85846446581062
+    },
+    {
+      "channel": "Broker",
+      "payment": "Yearly",
+      "tenure_group": "2 Years 2 to 4",
+      "box": "leaves often, brings less",
+      "policies": 3030,
+      "lapse_rate_choose": 0.3247204010798303,
+      "lapse_rate_test": 0.3284986279890239,
+      "margin_choose": 136.6623301858717,
+      "margin_test": 133.96740552887786,
+      "renewals_test": 2551,
+      "box_test": "leaves often, brings less",
+      "money_at_risk_choose": 44.37704667046046,
+      "money_at_risk_test": 44.00810891148555
+    },
+    {
+      "channel": "Broker",
+      "payment": "Half-yearly",
+      "tenure_group": "1 First year",
+      "box": "leaves often, brings less",
+      "policies": 5770,
+      "lapse_rate_choose": 0.33852459016393444,
+      "lapse_rate_test": 0.33413848631239934,
+      "margin_choose": 114.57326868465103,
+      "margin_test": 93.96349446237328,
+      "renewals_test": 2484,
+      "box_test": "leaves often, brings less",
+      "money_at_risk_choose": 38.78586882521383,
+      "money_at_risk_test": 31.396819808280924
+    },
+    {
+      "channel": "Agent",
+      "payment": "Half-yearly",
+      "tenure_group": "3 Year 5 or later",
+      "box": "stays, brings more",
+      "policies": 1106,
+      "lapse_rate_choose": 0.16104868913857678,
+      "lapse_rate_test": 0.18840579710144928,
+      "margin_choose": 228.50786835209115,
+      "margin_test": 208.88676513527432,
+      "renewals_test": 1035,
+      "box_test": "stays, brings more",
+      "money_at_risk_choose": 36.800892655954755,
+      "money_at_risk_test": 39.35547748925458
+    },
+    {
+      "channel": "Agent",
+      "payment": "Yearly",
+      "tenure_group": "2 Years 2 to 4",
+      "box": "stays, brings more",
+      "policies": 3548,
+      "lapse_rate_choose": 0.1952191235059761,
+      "lapse_rate_test": 0.19361513449600945,
+      "margin_choose": 169.87625670916606,
+      "margin_test": 186.3047468500659,
+      "renewals_test": 3383,
+      "box_test": "stays, brings more",
+      "money_at_risk_choose": 33.16309393923959,
+      "money_at_risk_test": 36.0714186186205
+    },
+    {
+      "channel": "Broker",
+      "payment": "Yearly",
+      "tenure_group": "1 First year",
+      "box": "leaves often, brings less",
+      "policies": 9173,
+      "lapse_rate_choose": 0.25606673407482305,
+      "lapse_rate_test": 0.2508361204013378,
+      "margin_choose": 126.26699845822883,
+      "margin_test": 139.4813498030997,
+      "renewals_test": 3887,
+      "box_test": "leaves often, brings less",
+      "money_at_risk_choose": 32.332777916629375,
+      "money_at_risk_test": 34.98696065295143
+    },
+    {
+      "channel": "Agent",
+      "payment": "Half-yearly",
+      "tenure_group": "1 First year",
+      "box": "leaves often, brings less",
+      "policies": 5030,
+      "lapse_rate_choose": 0.26822012890431335,
+      "lapse_rate_test": 0.26298394711992445,
+      "margin_choose": 116.96360254040968,
+      "margin_test": 108.83998737839407,
+      "renewals_test": 2118,
+      "box_test": "leaves often, brings less",
+      "money_at_risk_choose": 31.371992550501556,
+      "money_at_risk_test": 28.62316948525283
+    },
+    {
+      "channel": "Agent",
+      "payment": "Yearly",
+      "tenure_group": "3 Year 5 or later",
+      "box": "stays, brings more",
+      "policies": 4620,
+      "lapse_rate_choose": 0.13949315990132316,
+      "lapse_rate_test": 0.14551495016611296,
+      "margin_choose": 207.89629554666618,
+      "margin_test": 208.12198151679183,
+      "renewals_test": 4515,
+      "box_test": "stays, brings more",
+      "money_at_risk_choose": 29.000111197583845,
+      "money_at_risk_test": 30.284859768888648
+    },
+    {
+      "channel": "Agent",
+      "payment": "Yearly",
+      "tenure_group": "1 First year",
+      "box": "stays, brings less",
+      "policies": 9650,
+      "lapse_rate_choose": 0.20178261946026244,
+      "lapse_rate_test": 0.19541080680977055,
+      "margin_choose": 123.23984322382191,
+      "margin_test": 142.2445335309916,
+      "renewals_test": 4053,
+      "box_test": "stays, brings less",
+      "money_at_risk_choose": 24.86765838757486,
+      "money_at_risk_test": 27.796119061570526
+    }
+  ],
+  "largest_claims": {
+    "policies": 50,
+    "cost": 1841824.4000000004
+  },
+  "budget": {
+    "Everyone": {
+      "share_of_customers": 1.0,
+      "money_at_risk_per_customer": 35.54265448978928
+    },
+    "Targeted": {
+      "share_of_customers": 0.39294769938131785,
+      "money_at_risk_per_customer": 41.57915912637174
+    }
+  },
+  "boxes_that_held": 10
+}

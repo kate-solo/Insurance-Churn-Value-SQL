@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: stg_policy_year
+    description: One row per policy and insurance year.
+    columns:
+      - {name: policy_id, data_tests: [not_null]}
+      - name: year_result
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['never started', 'still running', 'ended', 'renewed']}
+      - {name: earned_premium, data_tests: [not_null]}
+  - name: dim_policy
+    columns:
+      - {name: policy_id, data_tests: [unique, not_null]}
+      - {name: channel, data_tests: [not_null]}
+      - {name: payment, data_tests: [not_null]}
+      - {name: vehicle, data_tests: [not_null]}
+      - {name: area, data_tests: [not_null]}
+  - name: fct_policy_year
+    columns:
+      - name: policy_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_policy'), field: policy_id}
+  - name: fct_policy_value
+    columns:
+      - name: policy_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_policy'), field: policy_id}
+      - {name: lost_money, data_tests: [not_null]}
+  - name: dim_date
+    columns:
+      - {name: date, data_tests: [unique, not_null]}
